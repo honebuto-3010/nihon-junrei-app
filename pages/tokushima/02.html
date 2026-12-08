@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="四国八十八ヶ所 第2番札所 極楽寺（Gokuraku-ji）の詳細・歴史・天気・アクセス">
+    <title>第2番 極楽寺 / Temple No.2 Gokuraku-ji | 四国遍路</title>
+
+    <!-- PWA マニフェスト & テーマカラー -->
+    <link rel="manifest" href="../../manifest.json">
+    <meta name="theme-color" content="#040c1c">
+
+    <!-- ファビコン & ホーム画面アイコン -->
+    <link rel="icon" type="image/png" href="../../images/favicon.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="../../images/192-icon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../../images/180-icon.png">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="四国遍路">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;600&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+
+    <!-- 全88ヶ所共通の詳細ページ用CSS -->
+    <link rel="stylesheet" href="../../css/temple-detail.css">
+</head>
+
+
+<body class="temple-detail-page">
+
+    <!-- ヘッダー -->
+    <header class="site-header">
+        <a href="../../index.html" class="header-logo">四国遍路 <span class="logo-en">SHIKOKU 88</span></a>
+    </header>
+
+    <!-- ハンバーガーメニュー -->
+    <div id="menu" role="button" tabindex="0" aria-label="メニューを開く">
+        <div class="menubar"></div>
+        <div class="menubar"></div>
+        <div class="menubar"></div>
+    </div>
+
+    <nav class="menu-links">
+        <ul>
+            <li><a href="../../index.html">ホーム / Home</a></li>
+            <li><a href="../henro.html" class="current">札所一覧 / Temple List</a></li>
+            <li><a href="../history.html">四県の歴史 / History</a></li>
+            <li><a href="../manner.html">参拝マナー / Manners</a></li>
+            <li><a href="../travel.html">旅レポート / Journal</a></li>
+            <li><a href="../food.html">遍路グルメ / Gourmet</a></li>
+            <li><a href="../review.html">記事を見る / Archive</a></li>
+        </ul>
+    </nav>
+
+    <!-- メインコンテンツ -->
+    <main class="detail-container">
+
+        <!-- パンくずリスト -->
+        <nav class="breadcrumb" aria-label="パンくずリスト">
+            <a href="../henro.html">札所一覧 (Temple List)</a>
+            <span>＞</span>
+            <a href="../henro.html">徳島県 (Tokushima)</a>
+            <span>＞</span>
+            <span class="current-crumb">第2番 極楽寺 (No.2)</span>
+        </nav>
+
+        <!-- 札所タイトルヘッダー（日英表記） -->
+        <div class="temple-hero-header">
+            <div class="temple-badges">
+                <span class="badge-num">第 2 番札所 / Temple No.2</span>
+                <span class="badge-pref">徳島県・発心の道場 / Tokushima</span>
+            </div>
+            <p class="temple-sangou">日照山 無量寿院 / Nisshozan Muryojuin</p>
+            <h1 class="temple-name">極楽寺</h1>
+            <p class="temple-en-title">Gokuraku-ji Temple</p>
+        </div>
+
+        <!-- ② 現地リアルタイム簡易天気ウィジェット（緯度・経度を指定するだけ） -->
+        <section id="templeWeather" class="glass-card weather-bar" data-lat="34.1556" data-lon="134.4903">
+            <div class="weather-left">
+                <span class="weather-label">現地現在の天気 / Current Weather</span>
+                <span class="weather-place">徳島県鳴門市（極楽寺周辺）</span>
+            </div>
+            <div class="weather-right" id="weatherDisplay">
+                <span class="weather-loading">天気情報を取得中... / Loading...</span>
+            </div>
+        </section>
+        <!-- メイン写真 ＋ 霊場基本情報 -->
+        <section class="overview-grid">
+
+            <div class="glass-card info-box">
+                <h2 class="box-title">霊場基本情報 <span class="en-sub">Temple Information</span></h2>
+                <dl class="info-list">
+                    <div class="info-row">
+                        <dt>宗派<small>Sect</small></dt>
+                        <dd>高野山真言宗 / Koyasan Shingon</dd>
+                    </div>
+                    <div class="info-row">
+                        <dt>ご本尊<small>Deity</small></dt>
+                        <dd>阿弥陀如来 / Amida Nyorai</dd>
+                    </div>
+                    <div class="info-row">
+                        <dt>開基<small>Founder</small></dt>
+                        <dd>行基菩薩 / Gyoki Bosatsu</dd>
+                    </div>
+                    <div class="info-row">
+                        <dt>ご真言<small>Mantra</small></dt>
+                        <dd class="mantra">
+                            おん あみりた ていせい から うん
+                            <span class="mantra-en">On Amirita Teisei Kara Un</span>
+                        </dd>
+                    </div>
+                    <div class="info-row">
+                        <dt>所在地<small>Address</small></dt>
+                        <dd>
+                            〒779-0225 徳島県鳴門市大麻町檜字ダンノ上12
+                            <span class="address-en">12 Dannoue, Hinoki, Oasa-cho, Naruto, Tokushima</span>
+                            <!-- ① Googleマップ連携ボタン -->
+                            <a href="https://google.com" target="_blank" rel="noopener noreferrer"
+                                class="btn-google-map">
+                                📍 Googleマップで開く / Open in Google Maps
+                            </a>
+
+                        </dd>
+                    </div>
+                    <div class="info-row">
+                        <dt>開門時間<small>Gate Hours</small></dt>
+                        <dd>7:00 ～ 17:00（境内自由 / Open Grounds）</dd>
+                    </div>
+                    <div class="info-row">
+                        <dt>納経時間<small>Nokyo Hours</small></dt>
+                        <dd>8:00 ～ 17:00（四国八十八ヶ所霊場会規定）</dd>
+                    </div>
+                    <div class="info-row">
+                        <dt>納経場所<small>Nokyo Office</small></dt>
+                        <dd>
+                            山門をくぐり左側（本堂手前）
+                            <span class="address-en">Left side inside the Sanmon Gate (before the Main Hall)</span>
+                        </dd>
+                    </div>
+                    <div class="info-row">
+                        <dt>宿坊<small>Shukubo Lodging</small></dt>
+                        <dd>
+                            あり（要予約） / Available (Reservation required)
+                        </dd>
+                    </div>
+                    <div class="info-row">
+                        <dt>アクセス<small>Access</small></dt>
+                        <dd>
+                            JR高徳線「阿波川端駅」より徒歩約15分
+                            <span class="address-en">Approx. 15 min walk from JR Awa-Kawabata Station</span>
+                        </dd>
+                    </div>
+                    <div class="info-row">
+                        <dt>駐車場<small>Parking</small></dt>
+                        <dd>あり（無料・大型可） / Available (Free)</dd>
+                    </div>
+                </dl>
+            </div>
+        </section>
+        <!-- 詳細解説カード（縁起・見どころ・メモ） -->
+        <section class="article-sections">
+
+            <article class="glass-card text-card">
+                <h2 class="section-heading">縁起・歴史 <span class="en-sub">History & Origin</span></h2>
+                <p>
+                    奈良時代の天平年間、行基菩薩によって開創されたと伝わる古刹です。
+                    弘仁6年（815年）、弘法大師（空海）がこの地で37日間にわたり阿弥陀経を読誦し満願を迎えた際、阿弥陀如来の姿を感得してその尊像を刻み、本尊として安置しました。
+                </p>
+                <p>
+                    大師の読経の功徳により、その光が遠く鳴門の海まで届いて魚が獲れなくなったため、漁師たちが本堂の前に山を築いて光を遮ったことから「日照山」の山号が付けられたと伝えられています。
+                </p>
+                <p class="en-text">
+                    Founded by Gyoki in the 8th century, Gokuraku-ji was later visited by Kobo Daishi (Kukai) in 815.
+                    After 37 days of chanting the Amida Sutra, he saw a vision of Amida Nyorai and carved the principal
+                    statue. The temple's mountain name, Nisshozan (Sun-Shining Mountain), comes from a legend that the
+                    statue's radiant light reached all the way to the Naruto sea.
+                </p>
+            </article>
+
+            <article class="glass-card text-card">
+                <h2 class="section-heading">境内の見どころ <span class="en-sub">Highlights</span></h2>
+                <p>
+                    朱塗りの仁王門をくぐり石段を上ると、樹齢1200年を超えると伝わる弘法大師お手植えの「長命杉」が圧倒的な存在感を放っています。
+                    また、子宝や安産のご利益で信仰を集める「抱き地蔵」や、四季折々の花々が彩る美しい庭園も見どころです。
+                </p>
+                <p class="en-text">
+                    Beyond the vermilion Niomon Gate and stone steps stands the massive "Chomei-sugi" (Longevity Cedar),
+                    said to be over 1,200 years old and planted by Kobo Daishi himself. Visitors also revere the
+                    "Daki-Jizo" statue for safe childbirth and enjoy the serene seasonal gardens.
+                </p>
+            </article>
+
+            <article class="glass-card text-card memo-card">
+                <h2 class="section-heading">参拝・道中メモ <span class="en-sub">Pilgrimage Notes</span></h2>
+                <ul class="memo-list">
+                    <li><strong>次の札所（第3番 金泉寺 / No.3 Konsen-ji）まで：</strong>徒歩 約2.6km（約40分） / Walk approx. 40 min (2.6 km)
+                    </li>
+                    <li><strong>ポイント：</strong>境内には石段が多いため、足元に注意して参拝しましょう。安産祈願の「抱き地蔵」は願いが叶うと感じる重さが軽くなると言われています。</li>
+                </ul>
+            </article>
+
+        </section>
+
+        <!-- 巡礼記へのCTAボタン -->
+        <div class="record-cta-box">
+            <a href="../travel.html" class="btn-record-travel">
+                ⛩️ この札所の参拝感想・写真を記録する / Write Pilgrimage Journal
+            </a>
+        </div>
+
+        <!-- ③ 前後の札所ナビゲーション（日英表記） -->
+        <nav class="temple-pagination" aria-label="前後の札所ナビゲーション">
+            <a href="01.html" class="page-nav-btn prev">
+                <span class="nav-dir">← 前の札所 / Prev</span>
+                <span class="nav-name">第1番 霊山寺 / No.1</span>
+            </a>
+
+            <a href="../henro.html" class="page-nav-btn center-list">
+                <span class="nav-dir">札所一覧へ</span>
+                <span class="nav-name">Temple List</span>
+            </a>
+
+            <a href="03.html" class="page-nav-btn next">
+                <span class="nav-dir">次の札所 / Next →</span>
+                <span class="nav-name">第3番 金泉寺 / No.3</span>
+            </a>
+        </nav>
+
+    </main>
+
+    <!-- 共通メニュースクリプト -->
+    <script src="../../js/script.js"></script>
+    <!-- ② 簡易天気情報取得スクリプト -->
+    <script src="../../js/temple-weather.js"></script>
+</body>
+
+
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="四国遍路の途中で出会ったグルメを記録する">
+    <title>四国・遍路札所一覧 | 四国遍路</title>
+
+    <!-- PWA マニフェスト & テーマカラー -->
+    <link rel="manifest" href="../manifest.json">
+    <meta name="theme-color" content="#040c1c">
+
+    <!-- ファビコン & ホーム画面アイコン -->
+    <link rel="icon" type="image/png" href="../images/favicon.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="../images/192-icon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../images/180-icon.png">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="四国遍路">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+
+    <!-- ページ専用CSS -->
+    <link rel="stylesheet" href="../css/henro.css">
+</head>
+<body class="henro-page">
+
+    <!-- ヘッダー -->
+    <header class="site-header">
+        <a href="../index.html" class="header-logo" data-en="SHIKOKU 88">四国遍路</a>
+    </header>
+
+    <!-- ハンバーガーメニュー -->
+    <div id="menu" role="button" tabindex="0" aria-label="メニューを開く">
+        <div class="menubar"></div>
+        <div class="menubar"></div>
+        <div class="menubar"></div>
+    </div>
+
+    <nav class="menu-links">
+        <ul>
+            <li><a href="../index.html" data-en="Home">ホーム（トップ）</a></li>
+            <li><a href="henro.html" class="current" data-en="88 Temples List">八十八ヶ所・札所一覧</a></li>
+            <li><a href="history.html" data-en="History & Origin">四国遍路 ― 四県の歴史</a></li>
+            <li><a href="manner.html" data-en="Pilgrimage Etiquette">参拝マナーについて</a></li>
+            <li><a href="travel.html" data-en="Pilgrimage Journal">お遍路の旅レポート</a></li>
+            <li><a href="food.html" data-en="Local Gourmet">四国・遍路グルメ</a></li>
+            <li><a href="review.html" data-en="View Archive">記事を見る（一覧）</a></li>
+        </ul>
+    </nav>
+
+    <!-- メインコンテンツ -->
+    <main class="henro-container">
+
+        <!-- タイトルヘッダー -->
+        <div class="page-header">
+            <p class="page-subtitle">SHIKOKU 88 TEMPLES</p>
+            <h1 class="page-title" data-en="Shikoku 88 Temples Directory">四国八十八ヶ所 札所一覧</h1>
+            <p class="page-desc" data-en="Select a temple to view its history, highlights, weather, and access details.">札所を選択すると、各霊場の歴史・見どころ・基本情報をご覧いただけます。</p>
+        </div>
+
+        <!-- 県別フィルタータブ ＆ 検索バー -->
+        <section class="filter-controls">
+            <div class="pref-tabs" role="tablist">
+                <button type="button" class="pref-tab active" data-pref="all" data-en='All <span class="tab-count">88</span>'>すべて <span class="tab-count">88</span></button>
+                <button type="button" class="pref-tab" data-pref="tokushima" data-en='Tokushima <span class="tab-count">1-23</span>'>徳島・発心 <span class="tab-count">1-23</span></button>
+                <button type="button" class="pref-tab" data-pref="kochi" data-en='Kochi <span class="tab-count">24-39</span>'>高知・修行 <span class="tab-count">24-39</span></button>
+                <button type="button" class="pref-tab" data-pref="ehime" data-en='Ehime <span class="tab-count">40-65</span>'>愛媛・菩提 <span class="tab-count">40-65</span></button>
+                <button type="button" class="pref-tab" data-pref="kagawa" data-en='Kagawa <span class="tab-count">66-88</span>'>香川・涅槃 <span class="tab-count">66-88</span></button>
+            </div>
+
+            <div class="search-box">
+                <input type="text" id="templeSearch" class="search-input" placeholder="寺名・番号で検索（例：霊山寺、12、善通寺）" data-en-placeholder="Search by temple name or No. (e.g. Ryozen-ji, 12, Zentsu-ji)">
+            </div>
+        </section>
+
+        <!-- 札所カードグリッド（js/henro.js で88ヶ所が自動生成されます） -->
+        <div class="temple-grid-wrapper">
+            <div id="templeGrid" class="temple-grid"></div>
+        </div>
+
+        <!-- 下部：ホームに戻るボタン（一番最初に調整した完璧なレイアウト） -->
+        <div class="home-btn-wrapper">
+            <a href="../index.html" class="btn-back-home">
+                ホームに戻る
+                <span class="label-en">Back Home</span>
+            </a>
+        </div>
+
+    </main>
+
+    <!-- 共通メニュースクリプト -->
+    <script src="../js/script.js"></script>
+    <!-- 88ヶ所データ＆カード生成スクリプト -->
+    <script src="../js/henro.js"></script>
+</body>
+
+</html>

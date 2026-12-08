@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="四国八十八ヶ所 第69番札所 観音寺（Kanon-ji）の詳細・歴史・天気・アクセス">
+    <title>第69番 観音寺 / Temple No.69 Kanon-ji | 四国遍路</title>
+    <!-- PWA マニフェスト & テーマカラー -->
+    <link rel="manifest" href="../../manifest.json">
+    <meta name="theme-color" content="#040c1c">
+    <!-- ファビコン & ホーム画面アイコン -->
+    <link rel="icon" type="image/png" href="../../images/favicon.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="../../images/192-icon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../../images/180-icon.png">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="四国遍路">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <!-- 全88ヶ所共通の詳細ページ用CSS -->
+    <link rel="stylesheet" href="../../css/temple-detail.css">
+</head>
+
+<body class="temple-detail-page">
+
+    <!-- ヘッダー -->
+    <header class="site-header">
+        <a href="../../index.html" class="header-logo">四国遍路 <span class="logo-en">SHIKOKU 88</span></a>
+    </header>
+
+    <!-- ハンバーガーメニュー -->
+    <div id="menu" role="button" tabindex="0" aria-label="メニューを開く">
+        <div class="menubar"></div>
+        <div class="menubar"></div>
+        <div class="menubar"></div>
+    </div>
+
+    <nav class="menu-links">
+        <ul>
+            <li><a href="../../index.html">ホーム / Home</a></li>
+            <li><a href="../henro.html" class="current">札所一覧 / Temple List</a></li>
+            <li><a href="../history.html">四県の歴史 / History</a></li>
+            <li><a href="../manner.html">参拝マナー / Manners</a></li>
+            <li><a href="../travel.html">旅レポート / Journal</a></li>
+            <li><a href="../food.html">遍路グルメ / Gourmet</a></li>
+            <li><a href="../review.html">記事を見る / Archive</a></li>
+        </ul>
+    </nav>
+
+    <!-- メインコンテンツ -->
+    <main class="detail-container">
+
+        <!-- パンくずリスト -->
+        <nav class="breadcrumb" aria-label="パンくずリスト">
+            <a href="../henro.html">札所一覧 (Temple List)</a>
+            <span>＞</span>
+            <a href="../henro.html">香川県 (Kagawa)</a>
+            <span>＞</span>
+            <span class="current-crumb">第69番 観音寺 (No.69)</span>
+        </nav>
+
+        <!-- 札所タイトルヘッダー（日英表記） -->
+        <div class="temple-hero-header">
+            <div class="temple-badges">
+                <span class="badge-num">第 69 番札所 / Temple No.69</span>
+                <span class="badge-pref">香川県・涅槃の道場 / Kagawa</span>
+            </div>
+            <p class="temple-sangou">七宝山 / Shippozan</p>
+            <h1 class="temple-name">観音寺</h1>
+            <p class="temple-en-title">Kanon-ji Temple</p>
+        </div>
+
+        <!-- ② 現地リアルタイム簡易天気ウィジェット（緯度・経度を指定するだけ） -->
+        <section id="templeWeather" class="glass-card weather-bar" data-lat="34.1342" data-lon="133.6475">
+            <div class="weather-left">
+                <span class="weather-label">現地現在の天気 / Current Weather</span>
+                <span class="weather-place">香川県観音寺市（観音寺周辺）</span>
+            </div>
+            <div class="weather-right" id="weatherDisplay">
+                <span class="weather-loading">天気情報を取得中... / Loading...</span>
+            </div>
+        </section>
+        <!-- メイン写真 ＋ 霊場基本情報 -->
+        <section class="overview-grid">
+
+            <div class="glass-card info-box">
+                <h2 class="box-title">霊場基本情報 <span class="en-sub">Temple Information</span></h2>
+                <dl class="info-list">
+                    <div class="info-row">
+                        <dt>宗派<small>Sect</small></dt>
+                        <dd>真言宗大覚寺派 / Daikakuji Shingon</dd>
+                    </div>
+                    <div class="info-row">
+                        <dt>ご本尊<small>Deity</small></dt>
+                        <dd>聖観世音菩薩 / Sho Kannon (Avalokitesvara)</dd>
+                    </div>
+                    <div class="info-row">
+                        <dt>開基<small>Founder</small></dt>
+                        <dd>日証上人 / Nissho Shonin</dd>
+                    </div>
+                    <div class="info-row">
+                        <dt>ご真言<small>Mantra</small></dt>
+                        <dd class="mantra">
+                            おん あろりきゃ そわか
+                            <span class="mantra-en">On Arorikya Sowaka</span>
+                        </dd>
+                    </div>
+                    <div class="info-row">
+                        <dt>所在地<small>Address</small></dt>
+                        <dd>
+                            〒768-0062 香川県観音寺市八幡町1丁目2-7
+                            <span class="address-en">1-2-7 Yahata-cho, Kanonji, Kagawa</span>
+                            <!-- ① Googleマップ連携ボタン -->
+                            <a href="https://google.com" target="_blank" rel="noopener noreferrer"
+                                class="btn-google-map">
+                                📍 Googleマップで開く / Open in Google Maps
+                            </a>
+
+                        </dd>
+                    </div>
+                    <div class="info-row">
+                        <dt>開門時間<small>Gate Hours</small></dt>
+                        <dd>7:00 ～ 17:00（境内自由 / Open Grounds）</dd>
+                    </div>
+                    <div class="info-row">
+                        <dt>納経時間<small>Nokyo Hours</small></dt>
+                        <dd>8:00 ～ 17:00（四国八十八ヶ所霊場会規定）</dd>
+                    </div>
+                    <div class="info-row">
+                        <dt>納経場所<small>Nokyo Office</small></dt>
+                        <dd>
+                            境内の同じ納経所で第68番・第69番の2ヶ寺分を授与
+                            <span class="address-en">Shared Nokyo Office in the precinct (handles both No.68 &
+                                No.69)</span>
+                        </dd>
+                    </div>
+                    <div class="info-row">
+                        <dt>宿坊<small>Shukubo Lodging</small></dt>
+                        <dd>
+                            なし（JR観音寺駅周辺・琴弾公園近くにホテル・旅館多数）
+                            <span class="address-en">None (Many hotels & ryokan around JR Kanonji Station & Kotohiki
+                                Park)</span>
+                        </dd>
+                    </div>
+                    <div class="info-row">
+                        <dt>アクセス<small>Access</small></dt>
+                        <dd>
+                            JR予讃線「観音寺駅」より徒歩約20〜25分（タクシー約5分）
+                            <span class="address-en">20-25 min walk from JR Kanonji Station (or 5 min taxi)</span>
+                        </dd>
+                    </div>
+                    <div class="info-row">
+                        <dt>駐車場<small>Parking</small></dt>
+                        <dd>あり（普通車・大型車無料 / 境内下・琴弾公園側） / Available (Free for cars & buses)</dd>
+                    </div>
+                </dl>
+            </div>
+        </section>
+        <!-- 詳細解説カード（縁起・見どころ・メモ） -->
+        <section class="article-sections">
+
+            <article class="glass-card text-card">
+                <h2 class="section-heading">縁起・歴史 <span class="en-sub">History & Origin</span></h2>
+                <p>
+                    奈良時代、琴弾八幡宮の別当寺である神宮寺の東院として創建され、のちに大同2年（807年）に第7代住職として入山した弘法大師（空海）が聖観世音菩薩像を刻んで本尊とし、山号を「七宝山」、寺号を「観音寺」と改めたと伝えられています。
+                </p>
+                <p>
+                    平安時代から戦国時代にかけて皇室や武将の篤い帰依を受けて栄え、江戸時代には丸亀藩の庇護のもとで現在の堂宇が整えられました。明治時代の神仏分離令によって第68番・神恵院が同じ境内に移されたことで、一つの境内に二つの霊場が並ぶ現在の姿となりました。
+                </p>
+                <p class="en-text">
+                    Originally established in the Nara period as the eastern hall of Jingu-ji, the temple was renamed
+                    Kanon-ji in 807 by Kobo Daishi (Kukai), who served as its seventh abbot and carved its principal Sho
+                    Kannon statue. Following the Meiji-era relocation of Temple No.68 Jinne-in into the same precinct,
+                    it formed a rare "two temples in one" sanctuary.
+                </p>
+            </article>
+
+            <article class="glass-card text-card">
+                <h2 class="section-heading">境内の見どころ <span class="en-sub">Highlights</span></h2>
+                <p>
+                    室町時代建立の国指定重要文化財「金堂（本堂）」をはじめ、重厚な木造建築が立ち並びます。金堂の脇には、平安時代制作と伝わる木造涅槃仏像（重要文化財）や、数々の歴史的な仏画・寺宝が守り伝えられています。
+                </p>
+                <p>
+                    また、境内に隣接する琴弾公園の山頂展望台からは、有明浜の白砂に描かれた巨大な砂絵「寛永通宝（銭形砂絵）」を見下ろすことができ、観光・参拝のハイライトとなっています。
+                </p>
+                <p class="en-text">
+                    The precinct features the Muromachi-period Main Hall (Kondo), designated an Important Cultural
+                    Property, alongside historic Buddhist treasures. Just up the adjacent Kotohiki Park hill, visitors
+                    can overlook the famous "Zenigata Sunae"—a massive sand sculpture of a Kanei Tsuho coin etched into
+                    the beach below.
+                </p>
+            </article>
+
+            <article class="glass-card text-card memo-card">
+                <h2 class="section-heading">参拝・道中メモ <span class="en-sub">Pilgrimage Notes</span></h2>
+                <ul class="memo-list">
+                    <li><strong>次の札所（第70番 本山寺 / No.70 Motoyama-ji）まで：</strong>徒歩 約4.5km（約1時間〜1時間10分） / Walk approx. 1 hr
+                        - 1 hr 10 min (4.5 km)</li>
+                    <li><strong>ポイント：</strong>観音寺市の中心部や宿泊施設・飲食店街にも近く、一息つくのに最適な霊場です。次の第70番・本山寺までは財田川（さいたがわ）を渡って北東へ進む約4.5kmの平坦で歩きやすい道のりです。
+                    </li>
+                </ul>
+            </article>
+
+        </section>
+
+        <!-- 巡礼記へのCTAボタン -->
+        <div class="record-cta-box">
+            <a href="../travel.html" class="btn-record-travel">
+                ⛩️ この札所の参拝感想・写真を記録する / Write Pilgrimage Journal
+            </a>
+        </div>
+
+        <!-- ③ 前後の札所ナビゲーション（日英表記） -->
+        <nav class="temple-pagination" aria-label="前後の札所ナビゲーション">
+            <a href="68.html" class="page-nav-btn prev">
+                <span class="nav-dir">← 前の札所 / Prev</span>
+                <span class="nav-name">第68番 神恵院 / No.68</span>
+            </a>
+
+            <a href="../henro.html" class="page-nav-btn center-list">
+                <span class="nav-dir">札所一覧へ</span>
+                <span class="nav-name">Temple List</span>
+            </a>
+
+            <a href="70.html" class="page-nav-btn next">
+                <span class="nav-dir">次の札所 / Next →</span>
+                <span class="nav-name">第70番 本山寺 / No.70</span>
+            </a>
+        </nav>
+
+    </main>
+
+    <!-- 共通メニュースクリプト -->
+    <script src="../../js/script.js"></script>
+    <!-- ② 簡易天気情報取得スクリプト -->
+    <script src="../../js/temple-weather.js"></script>
+</body>
+
+</html>
