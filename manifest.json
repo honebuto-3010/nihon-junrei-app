@@ -1,0 +1,36 @@
+{
+  "name": "四国遍路 ― 八十八ヶ所霊場巡礼",
+  "short_name": "四国遍路",
+  "description": "四国八十八ヶ所の札所案内、参拝作法、巡礼記・グルメ記録アプリ",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#040c1c",
+  "theme_color": "#040c1c",
+  "icons": [
+    {
+      "src": "images/192-icon.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "images/192-icon.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "images/512-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "images/512-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
