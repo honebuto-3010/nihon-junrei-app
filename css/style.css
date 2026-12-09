@@ -835,6 +835,67 @@ body.sub-page .lang-toggle-btn {
 .top-right-controls {
     gap: 12px !important;
 }
+/* =========================================
+   スマートフォン対応（iPhone 12など幅600px以下）
+   ========================================= */
+@media (max-width: 600px) {
+    /* 1. ヘッダー（左上のロゴ）をコンパクトにして右のボタン群と干渉させない */
+    .site-header {
+        padding: calc(14px + env(safe-area-inset-top)) 14px 14px;
+    }
+
+    .header-logo {
+        font-size: 1rem;
+        letter-spacing: 0.1em;
+    }
+
+    /* 英語モード時はロゴが「SHIKOKU 88」と長くなるため、さらに少し小さく */
+    body.lang-en .header-logo {
+        font-size: 0.85rem;
+        letter-spacing: 0.05em;
+    }
+
+    /* 2. 右上コントロール全体の余白と間隔を詰める */
+    .top-right-controls {
+        top: calc(10px + env(safe-area-inset-top));
+        right: 10px;
+        gap: 6px;
+    }
+
+    /* 3. JSで生成される「JP / EN」ボタンをスリム化 */
+    .lang-toggle-btn {
+        height: 36px !important;
+        padding: 0 8px !important;
+        font-size: 0.72rem !important;
+        gap: 4px !important;
+        border-radius: 8px !important;
+    }
+
+    /* 4. 「観賞モード」ボタンをスリム化 */
+    .view-mode-btn {
+        height: 36px;
+        padding: 0 9px;
+        font-size: 0.72rem;
+        gap: 4px;
+        border-radius: 8px;
+    }
+
+    /* 5. ハンバーガーメニューも高さを36pxに統一 */
+    #menu {
+        width: 36px;
+        height: 36px;
+        gap: 5px;
+        border-radius: 8px;
+    }
+
+    .menubar {
+        width: 17px;
+    }
+
+    /* ハンバーガー開閉時の×印の位置調整 */
+    #menu.open .menubar:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    #menu.open .menubar:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+}
 
 /* =========================================
    スマホ全機種対応（430px以下）：トップページ完全自動整列
