@@ -158,6 +158,12 @@ body:not(.top-page) .site-header {
     body.top-page .content {
         padding-top: 118px !important;
     }
+
+        /* ハンバーガーメニューを開いたとき、上のボタン群とメニュー項目が被らないように下げる */
+    .menu-links {
+        padding-top: 130px !important;
+    }
+
 }
 
 /* =========================================
