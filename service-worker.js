@@ -1,4 +1,4 @@
-const CACHE_NAME = 'shikoku88-cache-v2';
+const CACHE_NAME = 'shikoku88-cache-v3';
 
 // 初回インストール時に事前キャッシュする主要ファイル
 const PRECACHE_ASSETS = [
