@@ -142,6 +142,17 @@ body:not(.top-page) .site-header {
         font-size: 0.72rem !important;
         border-radius: 8px !important;
     }
+
+          /* ヘッダーを下げた分、全サブページの本文・見出しカードも一緒に下げる */
+    .henro-container,
+    .detail-container,
+    .food-container,
+    .travel-container,
+    .history-container,
+    .manner-container,
+    .review-container {
+        padding-top: 122px !important;
+    }
 }
 
 /* =========================================
