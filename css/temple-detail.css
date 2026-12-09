@@ -1071,3 +1071,32 @@ body.sub-page .lang-toggle-btn {
         margin-top: 4px !important;
     }
 }
+/* =========================================
+   札所詳細ページ（01〜88.html）：ヘッダーとパンくずリストの重なり解消
+   ========================================= */
+@media (max-width: 600px) {
+    /* ヘッダーの位置・余白を他のページ（76px基準）と完全に揃える */
+    .site-header {
+        padding: max(76px, calc(22px + env(safe-area-inset-top))) 16px 14px !important;
+    }
+
+    .header-logo {
+        font-size: 1.05rem !important;
+        letter-spacing: 0.12em !important;
+    }
+
+    /* ハンバーガーメニュー（≡）も他のページと完全一致させる */
+    #menu {
+        top: max(72px, calc(18px + env(safe-area-inset-top))) !important;
+        right: 12px !important;
+        width: 36px !important;
+        height: 36px !important;
+        gap: 5px !important;
+        border-radius: 8px !important;
+    }
+
+    /* 下のパンくずリスト（四国遍路 > ...）がヘッダーに隠れないよう押し下げる */
+    .detail-container {
+        padding-top: 136px !important;
+    }
+}
