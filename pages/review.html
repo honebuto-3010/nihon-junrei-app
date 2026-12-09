@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="四国遍路の途中で出会ったグルメを記録する">
+    <title>四国・遍路グルメ記・旅先レポートの閲覧 | 四国遍路</title>
+
+    <!-- PWA マニフェスト & テーマカラー -->
+    <link rel="manifest" href="../manifest.json">
+    <meta name="theme-color" content="#040c1c">
+
+    <!-- ファビコン & ホーム画面アイコン -->
+    <link rel="icon" type="image/png" href="../images/favicon.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="../images/192-icon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../images/180-icon.png">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="四国遍路">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+
+    <!-- ページ専用CSS -->
+    <link rel="stylesheet" href="../css/review.css">
+    <link rel="stylesheet" href="../css/common.css">
+</head>
+
+<body class="sub-page">
+
+    <!-- ヘッダー -->
+    <header class="site-header">
+        <a href="../index.html" class="header-logo" data-en="SHIKOKU 88">四国遍路</a>
+    </header>
+
+    <!-- ハンバーガーメニュー -->
+    <div id="menu" role="button" tabindex="0" aria-label="メニューを開く">
+        <div class="menubar"></div>
+        <div class="menubar"></div>
+        <div class="menubar"></div>
+    </div>
+
+    <nav class="menu-links">
+        <ul>
+            <li><a href="../index.html" data-en="Home">ホーム（トップ）</a></li>
+            <li><a href="history.html" data-en="History &amp; Origin">四国遍路 ― 四県の歴史</a></li>
+            <li><a href="henro.html" data-en="88 Temples &amp; Route">八十八ヶ所・巡礼ルート</a></li>
+            <li><a href="manner.html" data-en="Pilgrimage Etiquette">参拝マナーについて</a></li>
+            <li><a href="travel.html" data-en="Pilgrimage Journal">お遍路の旅レポート</a></li>
+            <li><a href="food.html" data-en="Local Gourmet">四国・遍路グルメ</a></li>
+            <li><a href="review.html" class="current" data-en="View Archive">記事を見る（一覧）</a></li>
+        </ul>
+    </nav>
+
+    <!-- メインコンテンツ -->
+    <main class="review-container">
+
+        <!-- タイトルヘッダー -->
+        <div class="mag-header">
+            <p class="page-subtitle">PILGRIMAGE ARCHIVE</p>
+            <h2 data-en="Saved Journals &amp; <br>Gourmet Gallery">保存した巡礼記<br>グルメギャラリー</h2>
+            <p class="page-lead"
+                data-en="Look back on your recorded temple notes and gourmet photos.<br>Click a card to view the full photo and story.">
+                記録した札所の感想やグルメ写真を一覧で振り返れます。<br>
+                カードをクリックすると写真と全文が大きく開きます。
+            </p>
+
+        </div>
+
+        <!-- ▼ 絞り込みフィルター＆件数表示 -->
+        <div class="filter-bar">
+            <div class="filter-tabs">
+                <button type="button" class="filter-btn active" data-filter="all" data-en="All">すべて</button>
+                <button type="button" class="filter-btn" data-filter="travel" data-en="⛩️ Temple Journals">⛩️
+                    札所巡礼記</button>
+                <button type="button" class="filter-btn" data-filter="food" data-en="🍜 Henro Gourmet">🍜 遍路グルメ</button>
+            </div>
+            <div class="post-count" id="postCount" data-en="Total: 0 posts">全 0 件</div>
+        </div>
+
+        <!-- ▼ 投稿ギャラリー一覧（JSで自動描画） -->
+        <div id="reviewList" class="gallery-grid"></div>
+
+        <!-- ▼ 投稿ページへのショートカットボタン -->
+        <div class="write-links">
+            <a href="travel.html" class="btn-write travel" data-en="+ Write a Temple Journal">＋ 札所の巡礼記を書く</a>
+            <a href="food.html" class="btn-write food" data-en="+ Log Henro Gourmet">＋ 遍路グルメを記録する</a>
+        </div>
+
+        <!-- 下部：ホームに戻るボタン -->
+        <div class="home-btn-wrapper">
+            <a href="../index.html" class="btn-back-home" data-en="Back Home">
+                ホームに戻る
+                <span class="label-en">Back Home</span>
+            </a>
+        </div>
+
+    </main>
+
+    <!-- ▼ 詳細表示モーダル（カードをクリックした時に開く） -->
+    <div id="reviewModal" class="modal-backdrop" style="display: none;">
+        <div class="glass-card modal-box">
+            <button type="button" id="closeModal" class="modal-close" aria-label="閉じる">✕</button>
+            <div id="reviewDetail"></div>
+        </div>
+    </div>
+
+    <!-- 共通メニュースクリプト -->
+    <script src="../js/script.js"></script>
+    <!-- 共通データベース（IndexedDB）スクリプト -->
+    <script src="../js/pilgrimage-db.js"></script>
+    <!-- review.html 専用スクリプト -->
+    <script src="../js/review.js"></script>
+</body>
+
+</html>
