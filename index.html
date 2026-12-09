@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="四国八十八ヶ所霊場 巡礼ガイド・参拝記録アプリ">
+    <title>四国遍路 | SHIKOKU 88 TEMPLES</title>
+
+    <!-- PWA マニフェスト -->
+    <link rel="manifest" href="manifest.json">
+
+    <!-- ブラウザのステータスバー・テーマカラー（深い藍色） -->
+    <meta name="theme-color" content="#040c1c">
+
+    <!-- ファビコン（PCブラウザのタブ用） -->
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="images/192-icon.png">
+
+    <!-- iPhone / iPad ホーム画面アイコン・PWA設定 -->
+    <link rel="apple-touch-icon" sizes="180x180" href="images/180-icon.png">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="四国遍路">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link
+        href="https://googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;600&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+
+    <!-- トップページ専用CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/common.css">
+</head>
+<body class="top-page">
+    <!-- 透明ヘッダー（ロゴのみ） -->
+    <header class="site-header ui-element">
+        <div class="header-logo" data-en="SHIKOKU 88">四国遍路</div>
+    </header>
+
+    <!-- 前面コンテンツ -->
+    <main class="content">
+        <!-- 中央タイトル -->
+        <div class="center-title-box ui-element">
+            <div class="vertical-group">
+                <p class="vertical-sub" data-en="Dogyo Ninin • 88 Sacred Temples">同行二人・八十八ヶ所霊場</p>
+                <h1 class="center-title" data-en="SHIKOKU<br>PILGRIMAGE">四国遍路</h1>
+            </div>
+            <div class="divider-line"></div>
+            <p class="center-subtitle">SHIKOKU 88 TEMPLES</p>
+        </div>
+
+        <!-- グラデーションと連動して変わる言葉 -->
+        <div id="slideCaption" class="slide-caption">
+            <p class="caption-time" id="captionTime">黎明 ― 発心の道場</p>
+            <p class="caption-phrase" id="captionPhrase">朝霧のなか、祈りの一歩を踏み出す。</p>
+        </div>
+
+        <!-- 下部：札所一覧画面への導線ボタン -->
+        <div class="action-wrapper ui-element">
+            <a href="pages/henro.html" class="btn-start-pilgrimage" data-en="Temple List">
+                札所一覧へ
+                <span class="label-en">Temple List</span>
+            </a>
+        </div>
+    </main>
+
+    <!-- 右上コントロール（観賞モードボタン ＋ ハンバーガーメニュー） -->
+    <div class="top-right-controls">
+        <button type="button" id="viewModeBtn" class="view-mode-btn ui-element" title="UIを隠して背景写真を観賞する">
+            <span class="eye-icon">👁️</span>
+            <span id="viewModeText" data-en="View Mode">観賞モード</span>
+        </button>
+
+        <div id="menu" class="ui-element" role="button" tabindex="0" aria-label="メニューを開く">
+            <div class="menubar"></div>
+            <div class="menubar"></div>
+            <div class="menubar"></div>
+        </div>
+    </div>
+
+    <nav class="menu-links ui-element">
+        <ul>
+            <li><a href="pages/henro.html" data-en="88 Temples &amp; Route">八十八ヶ所・札所一覧</a></li>
+            <li><a href="pages/history.html" data-en="History &amp; Origin">四国遍路 ― 四県の歴史</a></li>
+            <li><a href="pages/manner.html" data-en="Pilgrimage Etiquette">参拝マナーについて</a></li>
+            <li><a href="pages/travel.html" data-en="Pilgrimage Journal">お遍路の旅レポート</a></li>
+            <li><a href="pages/food.html" data-en="Local Gourmet">四国・遍路グルメ</a></li>
+            <li><a href="pages/review.html" data-en="View Archive">記事を見る（一覧）</a></li>
+        </ul>
+    </nav>
+
+    <!-- ============================
+         背景スライドショー
+    ============================= -->
+    <div class="bg-slideshow">
+        <div class="slide item1 active"></div>
+        <div class="slide item2"></div>
+        <div class="slide item3"></div>
+        <div class="slide item4"></div>
+        <div class="slide item5"></div>
+
+        <!-- 深い藍色のオーバーレイ（観賞モード時は少し薄くなって写真が鮮明に） -->
+        <div class="bg-filter"></div>
+    </div>
+    <!-- 右下：スライドインジケーター -->
+    <div class="slide-indicators">
+        <span class="dot active" data-index="0"></span>
+        <span class="dot" data-index="1"></span>
+        <span class="dot" data-index="2"></span>
+        <div class="dot" data-index="3"></div>
+        <div class="dot" data-index="4"></div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>
