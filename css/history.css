@@ -1,0 +1,495 @@
+@charset "utf-8";
+*,
+::before,
+::after {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+ul,
+li {
+    list-style: none;
+}
+a {
+    color:inherit;
+    text-decoration: none;
+}
+a:hover {
+    color:red;
+}
+
+:root {
+    --glass-bg: rgba(12, 30, 58, 0.6);
+    --glass-hover: rgba(25, 55, 95, 0.85);
+    --accent-color: #7dd3fc;
+    --accent-border: rgba(125, 211, 252, 0.32);
+    --gold-accent: #fcd34d; /* 道場バッジ用の落ち着いた金色 */
+    --text-main: #f4f9ff;
+    --text-sub: rgba(230, 242, 255, 0.88);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body.sub-page {
+    min-height: 100vh;
+    background: radial-gradient(circle at 50% 0%, #102a54 0%, #071630 55%, #030a17 100%);
+    background-attachment: fixed;
+    color: var(--text-main);
+    font-family: "Noto Sans JP", sans-serif;
+    line-height: 1.8;
+}
+
+/* =========================================
+   ヘッダー ＋ ハンバーガーメニュー
+   ========================================= */
+.site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 24px 36px;
+    z-index: 30;
+    pointer-events: none;
+}
+
+.header-logo {
+    font-family: "Noto Serif JP", serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    color: var(--text-main);
+    text-decoration: none;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+    pointer-events: auto;
+}
+
+#menu {
+    position: fixed;
+    top: 20px;
+    right: 32px;
+    width: 46px;
+    height: 46px;
+    background: var(--glass-bg);
+    border: 1px solid var(--accent-border);
+    border-radius: 10px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    z-index: 50;
+    transition: background 0.2s ease;
+}
+
+#menu:hover { background: var(--glass-hover); }
+
+.menubar {
+    width: 22px;
+    height: 2px;
+    background-color: var(--text-main);
+    border-radius: 2px;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+#menu.open .menubar:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+#menu.open .menubar:nth-child(2) { opacity: 0; }
+#menu.open .menubar:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+.menu-links {
+    position: fixed;
+    top: 0;
+    right: -320px;
+    width: 300px;
+    height: 100vh;
+    background: rgba(8, 22, 44, 0.94);
+    border-left: 1px solid var(--accent-border);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    padding: 100px 32px 40px;
+    z-index: 40;
+    transition: right 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.menu-links.open { right: 0; }
+
+.menu-links ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.menu-links a {
+    display: block;
+    font-family: "Noto Serif JP", serif;
+    color: var(--text-main);
+    text-decoration: none;
+    font-size: 1.05rem;
+    letter-spacing: 0.08em;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(125, 211, 252, 0.15);
+    transition: color 0.2s ease, padding-left 0.2s ease;
+}
+
+.menu-links a:hover,
+.menu-links a.current {
+    color: var(--accent-color);
+    padding-left: 8px;
+}
+
+/* =========================================
+   メインコンテナ
+   ========================================= */
+.history-container {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 110px 24px calc(48px + env(safe-area-inset-bottom));
+}
+
+.mag-header {
+    text-align: center;
+    margin-bottom: 44px;
+}
+
+.page-subtitle {
+    font-family: "Inter", sans-serif;
+    font-size: 0.78rem;
+    color: var(--accent-color);
+    letter-spacing: 0.24em;
+    margin-bottom: 10px;
+}
+
+.mag-header h2 {
+    font-family: "Noto Serif JP", serif;
+    font-size: 1.9rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    line-height: 1.4;
+    text-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+}
+
+/* =========================================
+   青ガラスカード共通
+   ========================================= */
+.glass-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--accent-border);
+    border-radius: 14px;
+    /* ぼかし半径を 12px → 8px に最適化（見た目はほぼ同じで描画負荷を軽減） */
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    box-shadow:
+        0 8px 24px rgba(4, 12, 28, 0.42),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    /* スクロール時の再描画負荷をカード内に閉じ込める */
+    contain: content;
+}
+
+/* 古いスマホや省電力モード（視差効果を減らす設定）ではぼかしをオフにして超軽量化 */
+@media (prefers-reduced-motion: reduce) {
+    .glass-card {
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        background: rgba(11, 23, 48, 0.85);
+    }
+}
+
+/* 今後、札所一覧ページなどでカードを大量（88枚など）に並べる時用の軽量クラス */
+.glass-card.lightweight {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: rgba(11, 23, 48, 0.85);
+}
+
+
+/* 導入・結びカード（写真＋テキスト） */
+.intro-card,
+.outro-card {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    padding: 26px;
+    margin-bottom: 48px;
+}
+
+.outro-card {
+    flex-direction: row-reverse; /* 結びは写真を右側に配置してリズムをつける */
+    margin-top: 48px;
+}
+
+.float-photo {
+    width: 250px;
+    height: 175px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 1px solid var(--accent-border);
+    flex-shrink: 0;
+}
+
+.section-sub-title {
+    font-family: "Noto Serif JP", serif;
+    font-size: 1.2rem;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.badge-history {
+    font-family: "Noto Sans JP", sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #040c1c;
+    background: var(--accent-color);
+    padding: 3px 10px;
+    border-radius: 6px;
+}
+
+.intro-text p {
+    font-size: 0.94rem;
+    color: var(--text-sub);
+}
+
+.intro-text strong {
+    color: var(--accent-color);
+}
+
+/* =========================================
+   四国四県の歴史セクション
+   ========================================= */
+.chapter-title {
+    font-family: "Noto Serif JP", serif;
+    font-size: 1.35rem;
+    letter-spacing: 0.1em;
+    padding-left: 14px;
+    border-left: 3px solid var(--accent-color);
+    margin-bottom: 24px;
+}
+
+.prefecture-list {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.pref-card {
+    padding: 26px 30px;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.pref-card:hover {
+    border-color: var(--accent-color);
+    transform: translateY(-2px);
+}
+
+.pref-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-bottom: 14px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid rgba(125, 211, 252, 0.2);
+}
+
+.pref-title-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.pref-stage {
+    font-family: "Noto Serif JP", serif;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #040c1c;
+    background: var(--gold-accent);
+    padding: 4px 12px;
+    border-radius: 6px;
+    letter-spacing: 0.08em;
+}
+
+.pref-title-group h4 {
+    font-family: "Noto Serif JP", serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--text-main);
+}
+
+.temple-range {
+    font-family: "Noto Serif JP", serif;
+    font-size: 0.88rem;
+    color: var(--accent-color);
+    letter-spacing: 0.05em;
+}
+
+.pref-text {
+    font-size: 0.95rem;
+    color: var(--text-sub);
+}
+
+/* =========================================
+   下部：ホームに戻るボタン
+   ========================================= */
+.home-btn-wrapper {
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.btn-back-home {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 13px 16px;
+    background: var(--glass-bg);
+    border: 1px solid var(--accent-color);
+    border-radius: 14px;
+    color: var(--text-main);
+    text-decoration: none;
+    font-size: 0.92rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 
+        0 8px 24px rgba(4, 12, 28, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    transition: transform 0.18s ease, background 0.2s ease;
+}
+
+.btn-back-home:hover {
+    background: var(--glass-hover);
+    transform: translateY(-2px);
+}
+
+.btn-back-home .label-en {
+    display: block;
+    margin-top: 2px;
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: var(--accent-color);
+    letter-spacing: 0.03em;
+}
+
+/* =========================================
+   言語切り替えボタン（JP / EN）
+   ========================================= */
+.lang-toggle-btn {
+    height: 46px;
+    padding: 0 14px;
+    background: var(--glass-bg, rgba(8, 22, 44, 0.72));
+    border: 1px solid var(--accent-border, rgba(125, 211, 252, 0.25));
+    border-radius: 10px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: var(--text-main, #f1f5f9);
+    font-family: "Noto Sans JP", sans-serif;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease, opacity 0.3s ease;
+    z-index: 50;
+}
+
+.lang-toggle-btn:hover {
+    background: var(--glass-hover, rgba(14, 36, 70, 0.85));
+    border-color: var(--accent-color, #38bdf8);
+}
+
+.lang-toggle-btn .lang-opt {
+    opacity: 0.45;
+    transition: opacity 0.2s ease, color 0.2s ease;
+}
+
+.lang-toggle-btn .lang-opt.active {
+    opacity: 1;
+    color: var(--accent-color, #38bdf8);
+}
+
+/* 詳細ページなど .top-right-controls がないページでの自動配置（#menu の左隣） */
+.lang-toggle-btn.standalone-lang-btn {
+    position: fixed;
+    top: 20px;
+    right: 78px;
+}
+
+/* 観賞モード中は控えめに */
+body.view-mode .lang-toggle-btn {
+    opacity: 0.55;
+}
+body.view-mode .lang-toggle-btn:hover {
+    opacity: 1;
+}
+
+/* =========================================
+   言語切り替えボタン（JP / EN）
+   ========================================= */
+.lang-toggle-btn {
+    height: 46px;
+    padding: 0 14px;
+    background: var(--glass-bg, rgba(8, 22, 44, 0.72));
+    border: 1px solid var(--accent-border, rgba(125, 211, 252, 0.25));
+    border-radius: 10px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: var(--text-main, #f1f5f9);
+    font-family: "Noto Sans JP", sans-serif;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease, opacity 0.3s ease;
+    z-index: 50;
+}
+
+.lang-toggle-btn:hover {
+    background: var(--glass-hover, rgba(14, 36, 70, 0.85));
+    border-color: var(--accent-color, #38bdf8);
+}
+
+.lang-toggle-btn .lang-opt {
+    opacity: 0.45;
+    transition: opacity 0.2s ease, color 0.2s ease;
+}
+
+.lang-toggle-btn .lang-opt.active {
+    opacity: 1;
+    color: var(--accent-color, #38bdf8);
+}
+
+/* サブページでの配置（ハンバーガーメニュー #menu の左隣） */
+.lang-toggle-btn.standalone-lang-btn {
+    position: fixed;
+    top: 20px;
+    right: 90px;
+}
+
+/* スマホ幅対応 */
+@media (max-width: 768px) {
+    .history-container { padding-top: 90px; }
+    .mag-header h2 { font-size: 1.45rem; }
+    .intro-card,
+    .outro-card { flex-direction: column; padding: 20px; }
+    .float-photo { width: 100%; height: 180px; }
+    .pref-card { padding: 20px; }
+}
