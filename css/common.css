@@ -84,7 +84,7 @@ body:not(.top-page) .site-header {
 @media (max-width: 600px) {
     /* ヘッダーの左右余白とロゴサイズをコンパクトに */
     .site-header {
-        padding: max(46px, calc(18px + env(safe-area-inset-top))) 16px 14px !important;
+        padding: max(62px, calc(18px + env(safe-area-inset-top))) 16px 14px !important;
     }
 
     .header-logo {
@@ -101,7 +101,7 @@ body:not(.top-page) .site-header {
     /* スマホ版：ハンバーガーメニュー（≡） */
     body:not(.top-page) #menu,
     #menu {
-        top: max(42px, calc(14px + env(safe-area-inset-top))) !important;
+        top: max(58px, calc(14px + env(safe-area-inset-top))) !important;
         right: 12px !important;
         width: 36px !important;
         height: 36px !important;
@@ -118,7 +118,7 @@ body:not(.top-page) .site-header {
 
     /* スマホ版：サブページの「JP / EN」ボタン（高さ36pxで完全一致） */
     .standalone-lang-btn {
-        top: max(42px, calc(14px + env(safe-area-inset-top))) !important;
+        top: max(58px, calc(14px + env(safe-area-inset-top))) !important;
         right: 54px !important; /* #menu(36px) + 右余白(12px) + 隙間(6px) */
         height: 36px !important;
         padding: 0 10px !important;
@@ -130,7 +130,7 @@ body:not(.top-page) .site-header {
 
     /* スマホ版：トップページの右上3点セット（JP/EN・観賞モード・≡） */
     .top-right-controls {
-        top: max(42px, calc(14px + env(safe-area-inset-top))) !important;
+        top: max(58px, calc(14px + env(safe-area-inset-top))) !important;
         right: 12px !important;
         gap: 6px !important;
     }
