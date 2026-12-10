@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="四国遍路の途中で出会ったグルメを記録する">
+    <title>四国・遍路グルメ記 | 四国遍路</title>
+
+    <!-- PWA マニフェスト & テーマカラー -->
+    <link rel="manifest" href="../manifest.json">
+    <meta name="theme-color" content="#040c1c">
+
+    <!-- ファビコン & ホーム画面アイコン -->
+    <link rel="icon" type="image/png" href="../images/favicon.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="../images/192-icon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../images/180-icon.png">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="四国遍路">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+
+    <!-- ページ専用CSS -->
+    <link rel="stylesheet" href="../css/food.css">
+    <link rel="stylesheet" href="../css/common.css">
+</head>
+
+<body class="sub-page">
+
+    <!-- ヘッダー -->
+    <header class="site-header">
+        <a href="../index.html" class="header-logo" data-en="SHIKOKU 88">四国遍路</a>
+    </header>
+
+    <!-- ハンバーガーメニュー -->
+    <div id="menu" role="button" tabindex="0" aria-label="メニューを開く">
+        <div class="menubar"></div>
+        <div class="menubar"></div>
+        <div class="menubar"></div>
+    </div>
+
+    <nav class="menu-links">
+        <ul>
+            <li><a href="../index.html" data-en="Home">ホーム（トップ）</a></li>
+            <li><a href="history.html" data-en="History &amp; Origin">四国遍路 ― 四県の歴史</a></li>
+            <li><a href="henro.html" data-en="88 Temples &amp; Route">八十八ヶ所・巡礼ルート</a></li>
+            <li><a href="manner.html" data-en="Pilgrimage Etiquette">参拝マナーについて</a></li>
+            <li><a href="travel.html" data-en="Pilgrimage Journal">お遍路の旅レポート</a></li>
+            <li><a href="food.html" class="current" data-en="Local Gourmet">四国・遍路グルメ</a></li>
+            <li><a href="review.html" data-en="View Archive">記事を見る（一覧）</a></li>
+        </ul>
+    </nav>
+
+    <!-- メインコンテンツ -->
+    <main class="food-container">
+
+        <!-- タイトルヘッダー -->
+        <div class="mag-header">
+            <p class="page-subtitle">PILGRIMAGE GOURMET LOG</p>
+            <h2 data-en="Flavors Along the Trail Henro Gourmet Log">巡礼の途中に味わう <br> 遍路グルメ記 </h2>
+            <p class="page-desc"
+                data-en="Record local dishes and warm hospitality with photos.<br>Saved entries appear here and in the Archive Gallery.">
+                <span class="no-break">ご当地グルメや</span><span class="no-break">お接待の温かい味を</span><span class="no-break">写真で記録できます。</span><br class="pc-only">
+                <span class="no-break">保存した記録は</span><span class="no-break">このページと「記事を見る」に</span><span class="no-break">反映されます。</span>
+            </p>
+
+        </div>
+
+        <!-- ▼ 投稿フォーム（青ガラスカード） -->
+        <section class="glass-card form-card">
+            <h3 class="form-heading" data-en='<span class="badge-food">Log</span> Post Henro Gourmet'><span
+                    class="badge-food">記録</span> 遍路グルメを投稿する</h3>
+
+            <div class="form-group">
+                <label for="foodPhoto" class="form-label" data-en="1. Take or Select a Photo">1. 写真を撮影・選択する</label>
+                <label for="foodPhoto" class="file-upload-box">
+                    <span class="upload-icon">📷</span>
+                    <span class="upload-text"
+                        data-en="Click to select a photo (opens camera on mobile)">クリックして写真を選択（スマホはカメラ起動可）</span>
+                    <input type="file" id="foodPhoto" accept="image/*" hidden>
+                </label>
+                <!-- プレビュー表示エリア -->
+                <div id="previewWrapper" class="preview-wrapper" style="display: none;">
+                    <img id="previewFood" alt="選択した料理のプレビュー">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="foodTitle" class="form-label"
+                        data-en='2. Dish / Restaurant Name <span class="required">Required</span>'>2. 料理名・店名 <span
+                            class="required">必須</span></label>
+                    <input type="text" id="foodTitle" class="food-input"
+                        data-en-placeholder="e.g., Tarai Udon by the Temple Gate / Local Diner"
+                        placeholder="例：門前のたらいうどん / 〇〇食堂">
+                </div>
+
+                <div class="form-group">
+                    <label for="foodSpot" class="form-label" data-en="3. Nearby Temple / Area (Optional)">3.
+                        近くの札所・エリア（任意）</label>
+                    <input type="text" id="foodSpot" class="food-input"
+                        data-en-placeholder="e.g., Near Temple 6 Anraku-ji (Tokushima)" placeholder="例：第6番 安楽寺付近（徳島県）">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="foodComment" class="form-label" data-en="4. Impressions &amp; Notes">4. 感想・メモ</label>
+                <textarea id="foodComment" class="food-textarea" rows="4"
+                    data-en-placeholder="The gentle dashi broth soaked right into my tired body after a long walk..."
+                    placeholder="歩いた後の体に染み渡る優しい出汁の味でした…"></textarea>
+            </div>
+
+            <button type="button" id="saveFood" class="food-button" data-en="Save Gourmet Log">
+                グルメ記録を保存する
+            </button>
+        </section>
+
+        <!-- ▼ 保存された遍路グルメ一覧 -->
+        <section class="saved-section">
+            <div class="saved-header">
+                <h3 class="section-heading" data-en="Recorded Henro Gourmet">記録された遍路グルメ</h3>
+                <a href="review.html" class="link-review" data-en="View all posts →">すべての投稿を見る（記事一覧へ） →</a>
+            </div>
+
+            <!-- JSでカードが自動追加される場所 -->
+            <div id="food-list" class="post-grid"></div>
+        </section>
+
+        <!-- 下部：ホームに戻るボタン -->
+        <div class="home-btn-wrapper">
+            <a href="../index.html" class="btn-back-home" data-en="Back Home">
+                ホームに戻る
+                <span class="label-en">Back Home</span>
+            </a>
+        </div>
+
+    </main>
+
+    <!-- 共通メニュー開閉スクリプト -->
+    <script src="../js/script.js"></script>
+    <!-- 共通データベース（IndexedDB）スクリプト -->
+    <script src="../js/pilgrimage-db.js"></script>
+    <!-- food.html 専用スクリプト -->
+    <script src="../js/food.js"></script>
+</body>
+
+</html>

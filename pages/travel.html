@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="四国遍路の途中で出会ったグルメを記録する">
+  <title>四国・遍路・旅先レポート | 四国遍路</title>
+
+  <!-- PWA マニフェスト & テーマカラー -->
+  <link rel="manifest" href="../manifest.json">
+  <meta name="theme-color" content="#040c1c">
+
+  <!-- ファビコン & ホーム画面アイコン -->
+  <link rel="icon" type="image/png" href="../images/favicon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../images/192-icon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../images/180-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="四国遍路">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+
+  <!-- ページ専用CSS -->
+  <link rel="stylesheet" href="../css/travel.css">
+  <link rel="stylesheet" href="../css/food.css">
+  <link rel="stylesheet" href="../css/common.css">
+</head>
+
+<body class="sub-page">
+  <!-- ヘッダー -->
+  <header class="site-header">
+    <a href="../index.html" class="header-logo" data-en="SHIKOKU 88">四国遍路</a>
+  </header>
+
+  <!-- ハンバーガーメニュー -->
+  <div id="menu" role="button" tabindex="0" aria-label="メニューを開く">
+    <div class="menubar"></div>
+    <div class="menubar"></div>
+    <div class="menubar"></div>
+  </div>
+
+  <nav class="menu-links">
+    <ul>
+      <li><a href="../index.html" data-en="Home">ホーム（トップ）</a></li>
+      <li><a href="history.html" data-en="History &amp; Origin">四国遍路 ― 四県の歴史</a></li>
+      <li><a href="henro.html" data-en="88 Temples &amp; Route">八十八ヶ所・巡礼ルート</a></li>
+      <li><a href="manner.html" data-en="Pilgrimage Etiquette">参拝マナーについて</a></li>
+      <li><a href="travel.html" class="current" data-en="Pilgrimage Journal">お遍路の旅レポート</a></li>
+      <li><a href="food.html" data-en="Local Gourmet">四国・遍路グルメ</a></li>
+      <li><a href="review.html" data-en="View Archive">記事を見る（一覧）</a></li>
+    </ul>
+  </nav>
+
+  <!-- メインコンテンツ -->
+  <main class="food-container">
+    <!-- タイトルヘッダー -->
+    <div class="mag-header">
+      <p class="page-subtitle">PILGRIMAGE JOURNAL</p>
+      <h2 data-en="Pilgrimage Journal<br> Temples &amp; Prayers ">
+        巡礼記 <br> <span class="no-break">訪れた札所と</span><span class="no-break">祈りの記録</span>
+      </h2>
+      <p class="page-desc"
+        data-en="Record temple scenery and your thoughts with photos.<br>Saved entries appear here and in the Archive Gallery.">
+        <span class="no-break">参拝した札所の風景や</span><span class="no-break">道中の思いを</span><span
+          class="no-break">写真で記録できます。</span><br class="pc-only">
+        <span class="no-break">保存した記録は</span><span class="no-break">このページと「記事を見る」に</span><span
+          class="no-break">反映されます。</span>
+      </p>
+    </div>
+
+    <!-- ▼ 投稿フォーム（青ガラスカード） -->
+    <section class="glass-card form-card">
+      <h3 class="form-heading" data-en='<span class="badge-travel">Visit</span> Add a Pilgrimage Journal'><span
+          class="badge-travel">参拝</span> 札所の巡礼記を追加する</h3>
+
+      <div class="form-group">
+        <label for="travelPhoto" class="form-label" data-en="1. Take or Select a Photo of the Temple / Trail">1.
+          札所・道中の写真を撮影・選択する</label>
+        <label for="travelPhoto" class="file-upload-box">
+          <span class="upload-icon">⛩️</span>
+          <span class="upload-text"
+            data-en="Click to select a photo (opens camera on mobile)">クリックして写真を選択（スマホはカメラ起動可）</span>
+          <input type="file" id="travelPhoto" accept="image/*" hidden>
+        </label>
+        <!-- プレビュー表示エリア -->
+        <div id="previewTravelWrapper" class="preview-wrapper" style="display: none;">
+          <img id="previewTravel" alt="選択した札所のプレビュー">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="travelTitle" class="form-label"
+            data-en='2. Temple Name / Location <span class="required badge-req-travel">Required</span>'>2. 札所名・場所 <span
+              class="required badge-req-travel">必須</span></label>
+          <input type="text" id="travelTitle" class="food-input"
+            data-en-placeholder="e.g., Temple 1 Ryozen-ji / Trail to Temple 12 Shosan-ji"
+            placeholder="例：第1番 霊山寺 / 第12番 焼山寺への遍路道">
+        </div>
+        <div class="form-group">
+          <label for="travelSpot" class="form-label" data-en="3. Area / Dojo (Training Ground)">3. エリア・道場</label>
+          <select id="travelSpot" class="food-input">
+            <option value="徳島県（発心の道場）" data-en="Tokushima (Dojo of Awakening: Temples 1–23)">徳島県（発心の道場：1番〜23番）</option>
+            <option value="高知県（修行の道場）" data-en="Kochi (Dojo of Ascetic Training: Temples 24–39)">高知県（修行の道場：24番〜39番）
+            </option>
+            <option value="愛媛県（菩提の道場）" data-en="Ehime (Dojo of Enlightenment: Temples 40–65)">愛媛県（菩提の道場：40番〜65番）
+            </option>
+            <option value="香川県（涅槃の道場）" data-en="Kagawa (Dojo of Nirvana: Temples 66–88)">香川県（涅槃の道場：66番〜88番）</option>
+            <option value="高野山（お礼参り）" data-en="Mount Koya (Orei-mairi / Thanksgiving Visit)">高野山（お礼参り）</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="travelComment" class="form-label" data-en="4. Reflections &amp; Notes">4. 参拝の感想・記録</label>
+        <textarea id="travelComment" class="food-textarea" rows="4"
+          data-en-placeholder="Chanting sutras in the crisp morning air felt deeply cleansing..."
+          placeholder="朝の澄んだ空気の中で読経し、心が洗われるようでした…"></textarea>
+      </div>
+
+      <button type="button" id="saveTravel" class="food-button" data-en="Save Journal">
+        巡礼記を保存する
+      </button>
+    </section>
+
+    <!-- ▼ 保存された巡礼記一覧 -->
+    <section class="saved-section">
+      <div class="saved-header">
+        <h3 class="section-heading travel-heading" data-en="Recorded Journals">記録された巡礼記</h3>
+        <a href="review.html" class="link-review" data-en="View all posts →">すべての投稿を見る（記事一覧へ） →</a>
+      </div>
+      <!-- JSでカードが自動追加される場所 -->
+      <div id="travelList" class="post-grid"></div>
+    </section>
+
+    <!-- 下部：ホームに戻るボタン -->
+    <div class="home-btn-wrapper">
+      <a href="../index.html" class="btn-back-home" data-en="Back Home">
+        ホームに戻る <span class="label-en">Back Home</span>
+      </a>
+    </div>
+  </main>
+
+  <!-- 共通メニュー開閉スクリプト -->
+  <script src="../js/script.js"></script>
+  <!-- 共通データベース（IndexedDB）スクリプト -->
+  <script src="../js/pilgrimage-db.js"></script>
+  <!-- travel.html 専用スクリプト -->
+  <script src="../js/travel.js"></script>
+</body>
+
+</html>
