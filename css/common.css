@@ -241,3 +241,18 @@ body {
         display: none;
     }
 }
+/* =========================================
+   トップページ復帰時の「画面下の浮き・余白」完全防止
+   ========================================= */
+html {
+    background-color: #040c1c;
+}
+
+body.top-page {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100dvh !important;
+    min-height: 100dvh !important;
+    overflow: hidden !important;
+}
