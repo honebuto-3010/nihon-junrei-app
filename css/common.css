@@ -243,34 +243,28 @@ body {
 }
 
 /* =========================================
-   トップページ復帰時の「画面下の隙間」完全解消（最大高さ100lvhで底まで敷き詰める）
+   トップページ復帰時の「画面下の隙間」解消（背景写真を下まで伸ばす）
    ========================================= */
 body.top-page {
-    position: fixed !important;
-    top: 0 !important;
-    left: 0 !important;
-    right: 0 !important;
-    bottom: 0 !important;
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
     width: 100% !important;
-    height: 100lvh !important; /* アドレスバー収納時の最大高さまで確保 */
-    min-height: 100vh !important;
+    height: 100lvh !important;
+    min-height: 100lvh !important;
     overflow: hidden !important;
     background-color: transparent !important;
 }
 
-/* 背景スライドショーも画面の物理的な最下部まで強制拡大 */
+/* 背景スライドショーを画面の底よりさらに100px下まで伸ばし、下の隙間を写真で完全に覆う */
 body.top-page .bg-slideshow {
     position: fixed !important;
     top: 0 !important;
     left: 0 !important;
-    right: 0 !important;
-    bottom: 0 !important;
     width: 100% !important;
-    height: 100lvh !important;
+    height: calc(100lvh + 100px) !important;
 }
 
-/* コンテンツ配置は現在の見えている画面（100dvh）に合わせて中央・下部に収める */
-body.top-page .content {
-    height: 100dvh !important;
-}
 
