@@ -363,3 +363,11 @@ if ('serviceWorker' in navigator) {
             .catch((err) => console.error('ServiceWorker registration failed:', err));
     });
 }
+
+// 他ページからトップページへ戻った際のビューポートずれを強制リセット
+window.addEventListener('pageshow', function () {
+    if (document.body.classList.contains('top-page')) {
+        window.scrollTo(0, 0);
+        window.dispatchEvent(new Event('resize'));
+    }
+});
