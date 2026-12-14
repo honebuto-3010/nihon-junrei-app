@@ -18,6 +18,9 @@ a {
     text-decoration: none;
     cursor: pointer;
 }
+html, body {
+  background-color: #040c1c;
+}
 
 /* =========================================
    全ページ共通：ヘッダー＆右上ボタン完全統一（最終決定版）
